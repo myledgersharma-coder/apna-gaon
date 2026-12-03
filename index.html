@@ -104,3 +104,62 @@ init();
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body></html>
+<script>
+const SUPABASE_URL = "https://giuctrqbqivdjrmkwnmr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_rYokAkmW9kHEcBgnfartDw_Xl_P3KWe";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.querySelector(".shell").style.display = "none";
+document.querySelector("header .row").style.display = "none";
+
+const login = document.createElement("div");
+login.id = "loginScreen";
+login.style.cssText =
+"position:fixed;inset:0;background:#f4f7f5;z-index:9999;display:grid;place-items:center;padding:20px";
+
+login.innerHTML = `
+<div style="background:white;padding:25px;border-radius:15px;width:100%;max-width:380px">
+<h2>🏔️ Apna Gaon</h2>
+<p>Admin & Member Login</p>
+<input id="loginEmail" type="email" placeholder="Email address">
+<br><br>
+<input id="loginPassword" type="password" placeholder="Password">
+<br><br>
+<button id="loginButton" style="width:100%">Sign In</button>
+<p id="loginMessage"></p>
+</div>`;
+
+document.body.appendChild(login);
+
+document.getElementById("loginButton").onclick = async () => {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  const msg = document.getElementById("loginMessage");
+
+  msg.textContent = "Signing in...";
+
+  const {error} = await sb.auth.signInWithPassword({
+    email, password
+  });
+
+  if(error) {
+    msg.textContent = error.message;
+  }
+};
+
+function showApp(session) {
+  login.style.display = session ? "none" : "grid";
+  document.querySelector(".shell").style.display =
+    session ? "grid" : "none";
+  document.querySelector("header .row").style.display =
+    session ? "flex" : "none";
+}
+
+sb.auth.onAuthStateChange((event, session) => {
+  showApp(session);
+});
+</script>
