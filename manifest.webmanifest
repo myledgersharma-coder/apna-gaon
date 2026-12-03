@@ -1,0 +1,10 @@
+{
+  "name": "Apna Gaon — Digital Village Platform",
+  "short_name": "Apna Gaon",
+  "description": "One platform. Every village. Every generation.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#174b3b",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
